@@ -16,14 +16,14 @@
 ## ~ $ pixi add --script <your-script.py> pyarrow ## installs pyarrow in temp cache and updateds inline script metadata block, without modifying manifest (pixi.toml or pyproject.toml)!
 ## TODO (vijay): Figure out how to run interactive session with pixi!
 
-import datetime
+import datetime as dt
 import functools
 import inspect
 import logging
 import pytest
 import statistics as stats
 import sys
-import time
+import time as tm
 import typing
 
 ## import numpy as np, pandas as pd, pyarrow as pa, duckdb as ddb, polars as pl
@@ -37,7 +37,7 @@ if __debug__: import pdb
 
 T = typing.TypeVar("T")
 P = typing.ParamSpec("P")
-TODAY = datetime.datetime.now(tz=datetime.timezone.utc).date()
+TODAY = dt.datetime.now(tz=dt.timezone.utc).date()
 
 logging.basicConfig(
     filename=f"{__file__}-{TODAY!s}.log",
@@ -77,7 +77,7 @@ def timefunc(func: typing.Callable[P, T]) -> typing.Callable[P, T]:
     Log how long it takes to run the function.
     >>> @timefunc
         def tst():
-            time.sleep(5)
+            tm.sleep(5)
             pass
     >>> logging.basicConfig()
     >>> logging.getLogger("timefunc").setLevel(logging.DEBUG)
@@ -92,10 +92,10 @@ def timefunc(func: typing.Callable[P, T]) -> typing.Callable[P, T]:
         logger = logging.getLogger("timefunc")
         signature = ", ".join([f"{a!r}" for a in args] + [f"{k}={v!r}" for k,v in kwargs.items()])
         try:
-            start_time = time.monotonic_ns()
+            start_time = tm.monotonic_ns()
             result = func(*args, **kwargs)
             logger.debug(
-                f"{func.__name__}({signature}) took: {(time.monotonic_ns() - start_time) / 1_000_000_000} seconds"
+                f"{func.__name__}({signature}) took: {(tm.monotonic_ns() - start_time) / 1_000_000_000} seconds"
             )  ## TODO (vijay): will this be logged if exception is raised in a long running function?
             return result
         except Exception:
