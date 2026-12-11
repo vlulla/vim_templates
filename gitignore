@@ -92,3 +92,7 @@ ipython_log*.py
 .envrc
 
 __marimo__
+
+# pixi environments
+.pixi/*
+!.pixi/config.toml
